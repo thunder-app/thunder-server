@@ -2,6 +2,8 @@ import { request } from 'undici';
 
 export type Platform = 'lemmy' | 'piefed' | null;
 
+export const DefaultUserAgent = 'Thunder-Server/0.1.0';
+
 /**
  * Determines the proper Platform by fetching software information from nodeinfo.
  *
@@ -26,6 +28,9 @@ async function detectPlatformFromNodeInfo(url: string, timeout: number = 5000): 
 
     const response = await request(nodeInfoUrl.toString(), {
       method: 'GET',
+      headers: {
+        'User-Agent': DefaultUserAgent,
+      },
       headersTimeout: timeout,
       bodyTimeout: timeout,
     });
@@ -53,6 +58,9 @@ async function detectPlatformFromNodeInfo(url: string, timeout: number = 5000): 
     // Fetch the actual nodeinfo document
     const nodeInfoResponse = await request(actualNodeInfoUrl, {
       method: 'GET',
+      headers: {
+        'User-Agent': DefaultUserAgent,
+      },
       headersTimeout: timeout,
       bodyTimeout: timeout,
     });

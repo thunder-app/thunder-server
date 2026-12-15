@@ -1,5 +1,5 @@
 # Build stage
-FROM node:22-alpine AS builder
+FROM node:24-alpine AS builder
 
 # Add metadata labels
 LABEL maintainer="Hamlet Jiang Su"
@@ -24,7 +24,7 @@ COPY src/ ./src/
 RUN npm run build || npx tsc
 
 # Production stage
-FROM node:22-alpine AS production
+FROM node:24-alpine AS production
 
 # Set working directory
 WORKDIR /app
