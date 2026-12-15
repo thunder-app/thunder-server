@@ -5,6 +5,8 @@ import { UnifiedPushObject } from "./../../types/unified_push_object";
 
 import { createSlimCommentReplyView } from "../../types/lemmy";
 
+import { DefaultUserAgent } from "../utils/instance";
+
 setGlobalDispatcher(new Agent({ connect: { timeout: 30_000 } }));
 
 /**
@@ -39,6 +41,7 @@ async function sendUnifiedPushNotification(payload: UnifiedPushObject, token: st
     method: "POST",
     body: test ? 'test' : JSON.stringify(payload),
     headers: {
+      "User-Agent": DefaultUserAgent,
       "Content-type": "application/json; charset=UTF-8",
     },
   });
